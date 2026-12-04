@@ -32,3 +32,4 @@ Reportes: `target/karate-reports/karate-summary.html` (más Cucumber JSON y JUni
 - **Agregar un dominio nuevo:** crear `src/test/java/examples/<dominio>/` con su `.feature`, payloads JSON y, opcionalmente, un `<Dominio>Runner.java`. `ExamplesTest` lo detecta automáticamente por estar bajo `classpath:examples`.
 - **Tags:** `@smoke` marca escenarios de humo; `@ignore` los excluye de la suite paralela.
 - `karate.env` se pasa al JVM de pruebas mediante `systemPropertyVariables` de Surefire.
+- **Utilidades compartidas:** `src/test/java/utils/TestUtils.java` (métodos estáticos: UUID/emails/timestamps aleatorios, lectura de recursos y `.properties`, headers/tokens, comparaciones y esquemas). Se usa en los features con `* def Utils = Java.type('utils.TestUtils')`.
