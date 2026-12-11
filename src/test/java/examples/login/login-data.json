@@ -1,0 +1,18 @@
+{
+  "validPassword": "Qa#Login2026",
+  "users": {
+    "activo": "qa.activo@test.linkedin.local",
+    "limite": "qa.limite@test.linkedin.local",
+    "bloqueado": "qa.bloqueado@test.linkedin.local",
+    "noRegistrado": "no.existe@test.linkedin.local"
+  },
+  "seedAccounts": [
+    { "email": "qa.activo@test.linkedin.local", "password": "Qa#Login2026", "firstName": "QA Activo", "status": "ACTIVE", "failedAttempts": 0 },
+    { "email": "qa.limite@test.linkedin.local", "password": "Qa#Login2026", "firstName": "QA Limite", "status": "ACTIVE", "failedAttempts": 0 },
+    { "email": "qa.bloqueado@test.linkedin.local", "password": "Qa#Login2026", "firstName": "QA Bloqueado", "status": "LOCKED", "failedAttempts": 5 }
+  ],
+  "maxFailedAttempts": 5,
+  "captchaTestToken": "captcha-test-ok",
+  "genericErrorMessage": "El correo o la contraseña no son correctos. Inténtalo de nuevo.",
+  "lockedMessage": "Tu cuenta se bloqueó temporalmente por varios intentos fallidos. Completa la verificación para continuar."
+}
