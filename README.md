@@ -27,10 +27,16 @@ src/test/java
     ├── users
     │   ├── users.feature
     │   └── UsersRunner.java  # runner individual
-    └── posts
-        ├── posts.feature
-        ├── create-post.json
-        └── PostsRunner.java
+    ├── posts
+    │   ├── posts.feature
+    │   ├── create-post.json
+    │   └── PostsRunner.java
+    └── login                 # HU-001: login contra un mock con estado (o -Dlogin.baseUrl=...)
+        ├── login.feature
+        ├── login-mock.feature    # @ignore: mock del servicio de autenticación
+        ├── login-attempt.feature # @ignore: intento de login reutilizable
+        ├── login-data.json
+        └── LoginRunner.java
 ```
 
 ## Ejecución
