@@ -33,3 +33,15 @@ Reportes: `target/karate-reports/karate-summary.html` (más Cucumber JSON y JUni
 - **Tags:** `@smoke` marca escenarios de humo; `@ignore` los excluye de la suite paralela.
 - `karate.env` se pasa al JVM de pruebas mediante `systemPropertyVariables` de Surefire.
 - **Utilidades compartidas:** `src/test/java/utils/TestUtils.java` (métodos estáticos: UUID/emails/timestamps aleatorios, lectura de recursos y `.properties`, headers/tokens, comparaciones y esquemas). Se usa en los features con `* def Utils = Java.type('utils.TestUtils')`.
+
+## Base de datos local (PostgreSQL)
+
+```bash
+docker compose up -d                       # levanta Postgres 17 (contenedor karate-postgres, puerto 5432)
+mvn test -Dtest=DatabaseRunner             # feature de BD (requiere el contenedor arriba)
+docker compose down -v                     # detiene y borra los datos (init.sql se vuelve a ejecutar al levantar)
+```
+
+- `docker-compose.yml` crea la BD `karate_db` con usuario/password `karate`/`karate`; `db/init.sql` crea la tabla `users` con 3 filas semilla (Bret, Antonette, Samantha). Solo se ejecuta cuando el volumen `karate-pgdata` está vacío.
+- La conexión JDBC está en `utils.DbUtils` (defaults `jdbc:postgresql://localhost:5432/karate_db`, `karate`, `karate`; configurable con `-Ddb.url`, `-Ddb.user`, `-Ddb.password`).
+- El feature vive en `src/test/java/database/` (fuera de `classpath:examples`), así que **no** forma parte de `mvn test`/`ExamplesTest`: solo corre con `-Dtest=DatabaseRunner`, porque requiere Postgres levantado.
