@@ -71,6 +71,19 @@ docker compose down -v               # lo detiene y borra los datos
 - El feature vive en `src/test/java/database/` y **no** forma parte de `mvn test` (`ExamplesTest`), porque necesita Postgres levantado.
 - `init.sql` solo se ejecuta la primera vez; para recrear los datos usa `docker compose down -v` y vuelve a levantar.
 
+### macOS sin Docker Desktop (Colima)
+Si solo tienes el cliente `docker` de Homebrew, instala un motor ligero con Colima:
+
+```bash
+brew install colima docker-compose
+colima start
+docker context use colima
+```
+
+- Si `docker compose` responde `'compose' is not a docker command`, agrega a `~/.docker/config.json` la clave `"cliPluginsExtraDirs": ["/opt/homebrew/lib/docker/cli-plugins"]` (o usa `docker-compose up -d`).
+- Si al descargar la imagen falla con `docker-credential-desktop: executable file not found`, borra la línea `"credsStore": "desktop"` de `~/.docker/config.json` (es un resto de Docker Desktop).
+- Colima solo monta carpetas dentro de `$HOME`: clona el repo ahí, o `init.sql` llegará al contenedor como una carpeta vacía.
+
 ## Reportes
 - HTML: `target/karate-reports/karate-summary.html`
 - También se generan Cucumber JSON y JUnit XML en `target/karate-reports/`
