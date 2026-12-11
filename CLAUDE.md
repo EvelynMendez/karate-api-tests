@@ -28,7 +28,7 @@ Reportes: `target/karate-reports/karate-summary.html` (más Cucumber JSON y JUni
 - **Configuración global:** `src/test/java/karate-config.js` se ejecuta antes de cada escenario y expone variables globales (`baseUrl`, `env`) y timeouts. Los `baseUrl` por entorno (`qa`, `prod`) se definen ahí —hoy están comentados, así que todos los entornos apuntan a jsonplaceholder—; los features hacen `* url baseUrl` en el `Background`.
 - **Dos tipos de runner:**
   - `examples/ExamplesTest.java` — usa `Runner.path("classpath:examples")` con 5 hilos, excluye `@ignore` y falla si hay escenarios fallidos. Es el **único** incluido por Surefire por defecto (`<includes>` en `pom.xml`), por eso `mvn test` no ejecuta los runners individuales dos veces.
-  - `*Runner.java` por paquete (`UsersRunner`, `PostsRunner`) — usan `@Karate.Test` + `Karate.run("<feature>").relativeTo(getClass())`; solo se ejecutan con `-Dtest=...`.
+  - `*Runner.java` por paquete (`UsersRunner`, `PostsRunner`) — usan `@Test` + `Runner.path("classpath:examples/<dominio>")` + `assertEquals(0, getScenarioFailedCount())`, igual que `ExamplesTest`; solo se ejecutan con `-Dtest=...`. No uses `@Karate.Test`: con Karate 2 + Surefire reporta `BUILD SUCCESS` aunque fallen escenarios.
 - **Agregar un dominio nuevo:** crear `src/test/java/examples/<dominio>/` con su `.feature`, payloads JSON y, opcionalmente, un `<Dominio>Runner.java`. `ExamplesTest` lo detecta automáticamente por estar bajo `classpath:examples`.
 - **Tags:** `@smoke` marca escenarios de humo; `@ignore` los excluye de la suite paralela.
 - `karate.env` se pasa al JVM de pruebas mediante `systemPropertyVariables` de Surefire.
