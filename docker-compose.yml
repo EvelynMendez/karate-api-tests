@@ -1,0 +1,25 @@
+# Base de datos PostgreSQL local para las pruebas de BD (src/test/java/database).
+# Levantar: docker compose up -d   |   Detener: docker compose down (agrega -v para borrar los datos)
+services:
+  postgres:
+    image: postgres:17
+    container_name: karate-postgres
+    ports:
+      # Solo accesible desde esta máquina
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_DB: karate_db
+      POSTGRES_USER: karate
+      POSTGRES_PASSWORD: karate
+    volumes:
+      # init.sql solo se ejecuta la primera vez, cuando el volumen de datos está vacío
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - karate-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U karate -d karate_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  karate-pgdata:

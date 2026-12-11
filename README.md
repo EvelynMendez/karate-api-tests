@@ -17,6 +17,8 @@ cd karate-api-tests
 ## Estructura
 ```
 run-tests.sh                  # wrapper: ejecuta la suite, muestra resumen y avisa por voz (macOS)
+docker-compose.yml            # PostgreSQL local para las pruebas de BD
+db/init.sql                   # esquema y datos semilla de la BD local
 src/test/java
 ├── karate-config.js          # configuración global (baseUrl, entornos, timeouts)
 ├── logback-test.xml          # logging
@@ -49,6 +51,25 @@ mvn test -Dkarate.options="--tags @smoke"  # por tags
 - Usa `qa` por defecto (a diferencia de `mvn test`, que usa `dev`).
 - Ejecuta solo `ExamplesTest` y, en macOS, fija `JAVA_HOME` a un JDK 21.
 - Al terminar imprime un resumen (pasados/fallidos y tiempo total), calculado a partir de `target/karate-reports/junit-xml/*.xml`, y lo anuncia por voz con `say` en macOS.
+
+## Base de datos local (PostgreSQL)
+Requiere Docker. El `docker-compose.yml` levanta **PostgreSQL 17** y `db/init.sql` crea la tabla `users` con 3 registros de ejemplo.
+
+```bash
+docker compose up -d                 # levanta el contenedor karate-postgres
+mvn test -Dtest=DatabaseRunner       # ejecuta el feature de BD
+docker compose down -v               # lo detiene y borra los datos
+```
+
+| Parámetro | Valor |
+|-----------|-------|
+| Host / puerto | `localhost:5432` |
+| Base de datos | `karate_db` |
+| Usuario / password | `karate` / `karate` |
+
+- La clase de conexión es `utils.DbUtils`; se puede apuntar a otra BD con `-Ddb.url`, `-Ddb.user` y `-Ddb.password`.
+- El feature vive en `src/test/java/database/` y **no** forma parte de `mvn test` (`ExamplesTest`), porque necesita Postgres levantado.
+- `init.sql` solo se ejecuta la primera vez; para recrear los datos usa `docker compose down -v` y vuelve a levantar.
 
 ## Reportes
 - HTML: `target/karate-reports/karate-summary.html`
